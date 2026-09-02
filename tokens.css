@@ -1,0 +1,85 @@
+/* Hallmark · macrostructure: Photographic · genre: playful · tone: warm and trustworthy
+ * theme: studied-DNA (source: https://smaart-journey.preview.emergentagent.com/)
+ * paper: oklch(98% 0.009 82) · accent: oklch(43% 0.171 310) · fonts: Bricolage Grotesque + Manrope
+ * enrichment: E8 existing Smaartshala photography, natural-ratio plates · nav: N5 inherited shell · footer: Ft3 inherited shell · anchor hue: plum
+ * pre-emit critique: P5 H5 E5 S5 R4 V5 · contrast: pass (46–50) · nav: N5 inherited · footer: Ft3 inherited · slop: pass (1–69)
+ * honest: pass (56) · chrome: pass (57) · tokens: pass (58) · mobile: pass (36, 59, 61–69)
+ */
+:root {
+  --color-paper: oklch(98% 0.009 82);
+  --color-paper-2: oklch(95% 0.018 85);
+  --color-paper-3: oklch(92% 0.035 86);
+  --color-ink: oklch(20% 0.018 304);
+  --color-ink-soft: oklch(35% 0.025 304);
+  --color-muted: oklch(47% 0.022 304);
+  --color-rule: oklch(84% 0.025 305);
+  --color-rule-strong: oklch(71% 0.052 305);
+  --color-accent: oklch(43% 0.171 310);
+  --color-accent-hover: oklch(38% 0.177 310);
+  --color-accent-soft: oklch(94% 0.035 310);
+  --color-accent-ink: oklch(98% 0.009 82);
+  --color-sun: oklch(82% 0.17 84);
+  --color-sun-soft: oklch(95% 0.074 88);
+  --color-sun-ink: oklch(24% 0.03 80);
+  --color-sky-soft: oklch(93% 0.055 220);
+  --color-green-soft: oklch(93% 0.052 150);
+  --color-error: oklch(52% 0.185 27);
+  --color-success: oklch(43% 0.12 150);
+  --color-focus: oklch(12% 0.02 304);
+  --color-overlay: oklch(16% 0.035 304 / 0.52);
+  --color-shadow: oklch(26% 0.06 310 / 0.12);
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Trebuchet MS", sans-serif;
+  --font-wordmark: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-display-s: clamp(2.55rem, 6.5vw, 4.9rem);
+  --text-display: clamp(2.75rem, 7vw, 5.35rem);
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2.25rem;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --rule-strong: 2px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --shadow-soft: 0 18px 45px -24px var(--color-shadow);
+  --page-gutter: clamp(1rem, 4vw, 4.5rem);
+  --content-max: 82rem;
+  --nav-height: 5rem;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-02",
+  "verified": "2026-09-02",
+  "framework": "Vite + React",
+  "font_stack": "Bricolage Grotesque + Manrope",
+  "palette": "OKLCH warm ivory with plum, sun, sky and green accents",
+  "motion": "motion-cut",
+  "spacing": "4-point token scale",
+  "preserve": ["Bricolage Grotesque + Manrope", "warm ivory and plum palette", "4-point spacing scale", "restrained motion"],
+  "introduced": ["multi-page routing", "Ecosystem Index structure", "content-specific page layouts", "responsive visual verification"]
+}

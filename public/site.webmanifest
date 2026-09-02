@@ -1,0 +1,15 @@
+{
+  "name": "Smaartshala",
+  "short_name": "Smaartshala",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfaf5",
+  "theme_color": "#fcfaf5",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "1505x463",
+      "type": "image/png"
+    }
+  ]
+}
