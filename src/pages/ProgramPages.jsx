@@ -126,7 +126,7 @@ export function WeekendClassesPage() {
       <section className="weekend-stories section-shell">
         {weekendClasses.map((item, index) => (
           <article id={item.title.toLowerCase()} className={`weekend-story${index % 2 ? " weekend-story--reverse" : ""}`} key={item.title}>
-            <figure><img src={item.image} width={item.width} height={item.height} alt={`Students enjoying ${item.title.toLowerCase()} at Smaartshala`} loading="eager" /></figure>
+            <figure><img src={item.image} width={item.width} height={item.height} alt={`Students enjoying ${item.title.toLowerCase()} at Smaartshala`} loading={index === 0 ? "eager" : "lazy"} decoding="async" /></figure>
             <div><span>{String(index + 1).padStart(2, "0")}</span><h2>{item.title}</h2><p>{item.body}</p><a className="text-link" href="#enquiry">Ask about {item.title.toLowerCase()} <ArrowRight aria-hidden="true" size={18} /></a></div>
           </article>
         ))}

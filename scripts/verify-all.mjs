@@ -155,7 +155,10 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 await page.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
 await page.locator(".desktop-nav summary", { hasText: "Programs" }).click();
 const desktopProgramsOpen = await page.locator(".nav-group").first().getAttribute("open") !== null;
-await page.getByRole("link", { name: "Bal Vatika", exact: true }).first().click();
+await Promise.all([
+  page.waitForURL(`${baseUrl}/bal-vatika/`),
+  page.getByRole("link", { name: "Bal Vatika", exact: true }).first().click(),
+]);
 const desktopProgramsRoute = await page.locator("h1").innerText();
 
 await page.goto(`${baseUrl}/contact/`, { waitUntil: "domcontentloaded" });

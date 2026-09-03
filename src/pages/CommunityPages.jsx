@@ -124,7 +124,7 @@ export function GalleryPage() {
       <section className="gallery-wall section-shell" aria-label="Smaartshala photo gallery">
         {galleryImages.map((image, index) => (
           <figure className={`gallery-item gallery-item--${(index % 5) + 1}`} key={image.src}>
-            <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="eager" />
+            <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
             <figcaption><span>{String(index + 1).padStart(2, "0")}</span> Smaartshala moments</figcaption>
           </figure>
         ))}

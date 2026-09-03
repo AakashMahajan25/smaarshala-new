@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { SiteMotion } from "./components/SiteMotion";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage, AchieversPage, GalleryPage, TeamPage } from "./pages/CommunityPages";
 import { BalVatikaPage, TuitionsPage, WeekendClassesPage } from "./pages/ProgramPages";
@@ -42,14 +43,22 @@ function App() {
     if (description) description.setAttribute("content", route?.description || "Explore Smaartshala in New Delhi.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", `https://www.smaartshala.co.in${path}`);
-    window.scrollTo({ top: 0, behavior: "auto" });
   }, [path, route]);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo({ top: 0, behavior: "auto" });
+    root.style.scrollBehavior = previousScrollBehavior;
+  }, [path]);
 
   return (
     <>
       <SiteHeader />
-      <Page />
+      <Page key={path} />
       <SiteFooter />
+      <SiteMotion routeKey={path} />
     </>
   );
 }

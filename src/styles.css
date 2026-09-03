@@ -4,6 +4,7 @@
  * enrichment: E8 existing Smaartshala photography, natural-ratio plates · nav: N5 inherited shell · footer: Ft3 inherited shell · anchor hue: plum
  * pre-emit critique: P5 H5 E5 S5 R4 V5 · contrast: pass (46–50) · nav: N5 inherited · footer: Ft3 inherited · slop: pass (1–69)
  * honest: pass (56) · chrome: pass (57) · tokens: pass (58) · mobile: pass (36, 59, 61–69)
+ * motion: route-crossfade · section-cue/media-settle · existing tactile feedback
  */
 *,
 *::before,
@@ -13,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--nav-height) + var(--space-lg));
   overflow-x: clip;
   background: var(--color-paper);
 }
@@ -976,6 +978,90 @@ blockquote,
   transform: none;
 }
 
+::view-transition-old(root) {
+  animation: route-leave var(--dur-short) var(--ease-in) both;
+}
+
+::view-transition-new(root) {
+  animation: route-enter var(--dur-long) var(--ease-out) both;
+}
+
+@keyframes route-leave {
+  to {
+    opacity: 0.72;
+    transform: translateY(calc(var(--space-2xs) * -1));
+  }
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0.28;
+    transform: translateY(var(--space-xs));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes section-cue {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+
+  30% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  [data-motion-section] {
+    position: relative;
+  }
+
+  [data-motion-section]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--page-gutter);
+    inline-size: var(--space-xl);
+    block-size: var(--rule-strong);
+    background: var(--color-accent);
+    opacity: 0;
+    pointer-events: none;
+    transform: scaleX(0.2);
+    transform-origin: left center;
+  }
+
+  [data-motion-section-state="visible"]::before {
+    animation: section-cue var(--dur-long) var(--ease-out) both;
+  }
+
+  .home-method[data-motion-section]::before,
+  .contact[data-motion-section]::before,
+  .site-footer[data-motion-section]::before {
+    background: var(--color-sun);
+  }
+
+  [data-motion-media] {
+    opacity: 0.72;
+    transform: translateY(var(--space-sm)) scale(0.992);
+    transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  }
+
+  [data-motion-media-state="visible"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .hero__copy {
   animation: hero-enter var(--dur-long) var(--ease-out) both;
 }
@@ -1266,6 +1352,28 @@ blockquote,
     opacity: 1;
     transform: none;
   }
+
+  ::view-transition-old(root) {
+    animation-name: route-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation-name: route-fade-in;
+  }
+
+  [data-motion-media] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes route-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes route-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .text-link,
@@ -4156,5 +4264,29 @@ blockquote,
 
   .home-photo-hero__panel h1 {
     font-size: clamp(var(--text-3xl), 4vw, 4.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy,
+  .hero__media {
+    animation-name: route-fade-in;
+  }
+
+  .mobile-menu,
+  .button:hover,
+  .button:active,
+  .menu-toggle:active,
+  .program-card:hover,
+  .community-tile:hover,
+  .team-card:hover,
+  .testimonial-story:hover {
+    transform: none;
+  }
+
+  .faq-list summary svg,
+  .curriculum-pillars summary svg,
+  .nav-group summary svg {
+    transition: none;
   }
 }
