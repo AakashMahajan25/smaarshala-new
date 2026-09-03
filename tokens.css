@@ -2,8 +2,9 @@
  * theme: studied-DNA (source: https://smaart-journey.preview.emergentagent.com/)
  * paper: oklch(98% 0.009 82) · accent: oklch(43% 0.171 310) · fonts: Bricolage Grotesque + Manrope
  * enrichment: E8 existing Smaartshala photography, natural-ratio plates · nav: N5 inherited shell · footer: Ft3 inherited shell · anchor hue: plum
- * pre-emit critique: P5 H5 E5 S5 R4 V5 · contrast: pass (46–50) · nav: N5 inherited · footer: Ft3 inherited · slop: pass (1–69)
+ * pre-emit critique: P5 H5 E5 S5 R5 V5 · contrast: pass (46–50) · nav: N5 inherited · footer: Ft3 inherited · slop: pass (1–69) · motion intensity: user-directed
  * honest: pass (56) · chrome: pass (57) · tokens: pass (58) · mobile: pass (36, 59, 61–69)
+ * motion: full-section rise · staggered content/media settle · route crossfade
  */
 :root {
   --color-paper: oklch(98% 0.009 82);
@@ -69,6 +70,10 @@
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
+  --dur-route-exit: 350ms;
+  --dur-route: 500ms;
+  --dur-reveal: 500ms;
+  --dur-stagger: 100ms;
 
   --shadow-soft: 0 18px 45px -24px var(--color-shadow);
   --page-gutter: clamp(1rem, 4vw, 4.5rem);
