@@ -1,7 +1,10 @@
-import { ArrowDownToLine, ArrowRight, Heart, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, Camera, Heart, PlayCircle, Sparkles } from "lucide-react";
+import { MediaFrame } from "../components/MediaFrame";
 import { PageIntro, CtaBand } from "../components/PageBlocks";
 import { RouteLink } from "../components/RouteLink";
-import { aboutReasons, achieverGroups, galleryImages, principles, team } from "../data/siteContent";
+import { aboutReasons, achieverGroups, galleryImages, galleryReels, principles, team } from "../data/siteContent";
+
+const instagramUrl = "https://www.instagram.com/smartshalaa/";
 
 export function AboutPage() {
   return (
@@ -34,6 +37,8 @@ export function AboutPage() {
 
       <section className="belief-document section-shell">
         <div className="belief-document__lead">
+          {/* Placeholder: the rising-star figure from the logo, until the new mascot artwork is ready. */}
+          <figure className="rising-star"><img src="/images/rising-star.png" width="222" height="322" alt="The Smaartshala rising star" loading="lazy" /></figure>
           <h2>A rising star is more than a logo.</h2>
         </div>
         <div className="belief-document__body">
@@ -64,9 +69,9 @@ export function AboutPage() {
           <h2>Education should extend beyond bookish knowledge.</h2>
           <p>There is no better way to give back to society than by providing the most desired and important infrastructure in the form of modern education. Its purpose is not restricted to bookish knowledge; it should cultivate wisdom, compassion, courage, humility, integrity, and reliability.</p>
           <p>Like our parent community, we believe in holistic education encompassing academics, co-curricular activity, sport, and life skills. Our endeavour is to balance thoughtful infrastructure with education of an internationally acceptable standard, fulfil families’ expectations, and set a benchmark for quality.</p>
-          <p className="signature"><strong>Manav Bansal</strong><span>Chief Missionary</span></p>
+          <p className="signature"><strong>Maanav Bansal</strong><span>Chief Missionary</span></p>
         </div>
-        <figure><img src="/images/about/chief-missionary.jpg" width="970" height="1143" alt="Manav Bansal, Chief Missionary of Smaartshala" loading="lazy" /></figure>
+        <figure><img src="/images/about/chief-missionary.jpg" width="970" height="1143" alt="Maanav Bansal, Chief Missionary of Smaartshala" loading="lazy" /></figure>
       </section>
 
       <section className="anthem section-shell">
@@ -121,6 +126,16 @@ export function GalleryPage() {
   return (
     <main id="main">
       <PageIntro title="Little moments. Lasting memories." text="Joyful learning, shared celebrations, stage confidence, friendship, and the everyday life of the Smaartshala community." />
+      {galleryReels.length ? (
+        <section className="reel-wall section-shell" aria-label="Smaartshala reels">
+          {galleryReels.map((reel) => (
+            <figure key={reel.src}>
+              <MediaFrame src={reel.poster} video={reel.src} width={1080} height={1920} alt={reel.title} />
+              <figcaption>{reel.title}</figcaption>
+            </figure>
+          ))}
+        </section>
+      ) : null}
       <section className="gallery-wall section-shell" aria-label="Smaartshala photo gallery">
         {galleryImages.map((image, index) => (
           <figure className={`gallery-item gallery-item--${(index % 5) + 1}`} key={image.src}>
@@ -129,7 +144,7 @@ export function GalleryPage() {
           </figure>
         ))}
       </section>
-      <section className="gallery-note section-shell"><h2>“Where little smiles shine bright.”</h2><RouteLink className="button button--outline" to="/contact/">Visit the centre <ArrowRight aria-hidden="true" size={18} /></RouteLink></section>
+      <section className="gallery-note section-shell"><h2>“Where little smiles shine bright.”</h2><div className="gallery-note__actions"><a className="button" href={instagramUrl} target="_blank" rel="noreferrer"><Camera aria-hidden="true" size={18} /> Watch on Instagram</a><RouteLink className="button button--outline" to="/contact/">Visit the centre <ArrowRight aria-hidden="true" size={18} /></RouteLink></div></section>
       <div className="download-nudge section-shell"><ArrowDownToLine aria-hidden="true" /><p>Looking for school publications and activity calendars?</p><RouteLink to="/downloads/">Open downloads</RouteLink></div>
     </main>
   );

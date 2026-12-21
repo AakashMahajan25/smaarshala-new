@@ -8,7 +8,7 @@ import { ParentTestimonialsPage, StudentTestimonialsPage } from "./pages/StoryPa
 import { ContactPage, DownloadsPage, NotFoundPage } from "./pages/UtilityPages";
 
 const routes = {
-  "/": { component: HomePage, title: "Smaartshala — Play, Explore, Learn", description: "Smaartshala is a holistic development centre in New Delhi offering Bal Vatika, tuition for Classes I–XII, and weekend classes." },
+  "/": { component: HomePage, title: "Smaartshala — Play, Explore, Learn", description: "Smaartshala is a holistic development centre in New Delhi offering Playgroup, Bal Vatika, and tuition for Classes I–XII." },
   "/about/": { component: AboutPage, title: "About Smaartshala", description: "Learn about Smaartshala’s philosophy, vision, founder, teaching principles, and holistic approach to education." },
   "/our-team/": { component: TeamPage, title: "Our Team — Smaartshala", description: "Meet the mentors and leaders who guide the Smaartshala learning community." },
   "/our-achievers/": { component: AchieversPage, title: "Our Achievers — Smaartshala", description: "Celebrate academic and personal achievements across Smaartshala Tutorials and Bal Vatika." },
@@ -16,8 +16,8 @@ const routes = {
   "/testimonials-parents/": { component: ParentTestimonialsPage, title: "Parent Stories — Smaartshala", description: "Read honest experiences shared by parents in the Smaartshala community." },
   "/testimonials-students/": { component: StudentTestimonialsPage, title: "Student Stories — Smaartshala", description: "Read how Smaartshala students describe their academic and personal growth." },
   "/downloads/": { component: DownloadsPage, title: "Downloads — Smaartshala", description: "Download the Smaartshala Annual Magazine or request activity calendars and the school brochure." },
-  "/bal-vatika/": { component: BalVatikaPage, title: "Bal Vatika — Smaartshala", description: "Explore Smaartshala Bal Vatika’s early-learning approach, daily activities, values, and curriculum." },
-  "/home/": { component: BalVatikaPage, title: "Bal Vatika — Smaartshala", description: "Explore Smaartshala Bal Vatika’s early-learning approach, daily activities, values, and curriculum." },
+  "/bal-vatika/": { component: BalVatikaPage, title: "Playgroup & Bal Vatika — Smaartshala", description: "Explore Smaartshala Playgroup and Bal Vatika: early learning for ages 2 to 6, from settling in to readiness for Class 1." },
+  "/home/": { component: BalVatikaPage, title: "Playgroup & Bal Vatika — Smaartshala", description: "Explore Smaartshala Playgroup and Bal Vatika: early learning for ages 2 to 6, from settling in to readiness for Class 1." },
   "/tuitions/": { component: TuitionsPage, title: "Academic Tuition — Smaartshala", description: "Academic guidance, smart classes, crash courses, test series, and holistic development for Classes I–XII." },
   "/weekend-classes/": { component: WeekendClassesPage, title: "Weekend Classes — Smaartshala", description: "Explore Smaartshala weekend classes in yoga, chess, dance, and abacus for all age groups." },
   "/contact/": { component: ContactPage, title: "Contact Smaartshala", description: "Call, email, visit, or send a WhatsApp enquiry to Smaartshala in New Delhi." },

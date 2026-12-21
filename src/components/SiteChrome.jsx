@@ -6,7 +6,7 @@ const groups = [
   {
     label: "Programs",
     links: [
-      ["Bal Vatika", "/bal-vatika/"],
+      ["Playgroup & Bal Vatika", "/bal-vatika/"],
       ["Academic tuition", "/tuitions/"],
       ["Weekend classes", "/weekend-classes/"],
     ],
@@ -55,12 +55,15 @@ export function SiteHeader() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="announcement">
-        <span>Admissions open for Bal Vatika and tuition</span>
+        <span>Admissions open for Playgroup, Bal Vatika, and tuition</span>
         <a href="tel:+917678127027">Call +91 76781 27027</a>
       </div>
       <header className="site-header">
         <RouteLink className="brand" to="/" aria-label="Smaartshala home" onNavigate={closeMenu}>
-          <img src="/images/logo.png" width="1505" height="463" alt="Smaartshala — Holistic Development Centre" />
+          <picture>
+            <source srcSet="/images/logo-wordmark.webp" type="image/webp" />
+            <img src="/images/logo-wordmark.png" width="720" height="217" alt="Smaartshala — Holistic Development Centre" />
+          </picture>
         </RouteLink>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -103,7 +106,7 @@ export function SiteHeader() {
 }
 
 const footerGroups = [
-  ["Programs", [["Bal Vatika", "/bal-vatika/"], ["Academic tuition", "/tuitions/"], ["Weekend classes", "/weekend-classes/"]]],
+  ["Programs", [["Playgroup & Bal Vatika", "/bal-vatika/"], ["Academic tuition", "/tuitions/"], ["Weekend classes", "/weekend-classes/"]]],
   ["Smaartshala", [["About us", "/about/"], ["Our team", "/our-team/"], ["Our achievers", "/our-achievers/"]]],
   ["Explore", [["Gallery", "/gallery/"], ["Parent stories", "/testimonials-parents/"], ["Student stories", "/testimonials-students/"], ["Downloads", "/downloads/"]]],
 ];
@@ -115,7 +118,10 @@ export function SiteFooter() {
         <div className="footer-lead">
           <p className="footer-statement">A place to become more curious, capable, and kind.</p>
           <RouteLink className="brand brand--footer" to="/" aria-label="Smaartshala home">
-            <img src="/images/logo.png" width="1505" height="463" alt="Smaartshala" loading="lazy" />
+            <picture>
+              <source srcSet="/images/logo-wordmark.webp" type="image/webp" />
+              <img src="/images/logo-wordmark.png" width="720" height="217" alt="Smaartshala" loading="lazy" />
+            </picture>
           </RouteLink>
         </div>
         <div className="footer-index" aria-label="Footer navigation">

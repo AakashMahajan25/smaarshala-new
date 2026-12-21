@@ -1,23 +1,24 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { EnquirySection } from "../components/PageBlocks";
+import { MediaFrame } from "../components/MediaFrame";
 import { RouteLink } from "../components/RouteLink";
-import { parentTestimonials } from "../data/siteContent";
+import { balCurriculum, parentTestimonials, tuitionSubjects } from "../data/siteContent";
 
 const programmes = [
   {
     id: "bal-vatika",
-    name: "Bal Vatika",
-    stage: "Early years · from age two",
+    name: "Playgroup & Bal Vatika",
+    stage: "Early years · ages 2 to 6",
     title: "A first classroom that feels safe enough to explore.",
-    body: "Play Group, Pre-Nursery, Nursery, and kindergarten pathways bring together stories, movement, making, language, numbers, and the comfort of a caring routine.",
+    body: "Four years of early learning—Playgroup, Bal Vatika 1, Bal Vatika 2, and Bal Vatika 3—bring together stories, movement, making, language, numbers, and the comfort of a caring routine before Class 1.",
     details: ["Learning through play and discovery", "A warm, expressive classroom", "Regular parent partnership"],
-    image: "/images/bal-vatika/hero.jpg",
-    width: 1046,
-    height: 723,
-    alt: "A Bal Vatika learner exploring activities with her teacher",
+    image: "/images/bal-vatika/activity-2.jpg",
+    width: 1402,
+    height: 855,
+    alt: "Bal Vatika learners showing the paper crafts they made with their teacher",
     caption: "Bal Vatika · curious hands, patient guidance",
     to: "/bal-vatika/",
-    cta: "Explore Bal Vatika",
+    cta: "Explore Playgroup & Bal Vatika",
   },
   {
     id: "tuitions",
@@ -25,7 +26,7 @@ const programmes = [
     stage: "Classes I–XII",
     title: "Clear concepts. Small batches. No disappearing in the back row.",
     body: "Structured academic support helps learners ask better questions, understand difficult ideas, and become more independent—from primary school to senior secondary subjects.",
-    details: ["Up to eight learners in a batch", "Concept-led teaching with technology", "Progress reviews and parent meetings"],
+    details: ["Up to ten learners in a batch", "Concept-led teaching with technology", "Progress reviews and parent meetings"],
     image: "/images/tuitions/tutorials-2.jpg",
     width: 1280,
     height: 853,
@@ -33,21 +34,6 @@ const programmes = [
     caption: "Tutorials · effort recognised, progress shared",
     to: "/tuitions/",
     cta: "View tuition support",
-  },
-  {
-    id: "weekend",
-    name: "Weekend classes",
-    stage: "Yoga · chess · dance · abacus",
-    title: "A weekend can reveal a completely different strength.",
-    body: "Children and adults can build focus, expression, movement, and mental agility through four disciplines taught with patience and room to enjoy the process.",
-    details: ["Open to different ages and abilities", "Practice that builds confidence", "A joyful break from the weekday routine"],
-    image: "/images/weekend/chess.jpg",
-    width: 1024,
-    height: 1024,
-    alt: "Two Smaartshala learners concentrating over a chess game",
-    caption: "Weekend chess · thinking before moving",
-    to: "/weekend-classes/",
-    cta: "See weekend classes",
   },
 ];
 
@@ -59,24 +45,49 @@ const learningLoop = [
 ];
 
 const proofPoints = [
-  ["8", "learners at most in a tutorial batch"],
+  ["10", "learners at most in a tutorial batch"],
   ["I–XII", "academic support across school years"],
-  ["4", "weekend disciplines to explore"],
-  ["2+", "an early-years pathway from age two"],
+  [String(balCurriculum.length), "years of early learning before Class 1"],
 ];
 
+// Each moment can show an Instagram reel: save it to public/videos/reels/ and set `video`.
+// The photo stays as the poster frame until the video loads.
 const communityMoments = [
-  { src: "/images/gallery/gallery-05.jpg", width: 1000, height: 750, alt: "A child concentrating on a colourful craft activity", caption: "Making ideas tangible" },
-  { src: "/images/gallery/gallery-03.jpg", width: 750, height: 1000, alt: "Smaartshala learners working together at an activity table", caption: "Learning alongside one another" },
-  { src: "/images/gallery/gallery-07.jpg", width: 1000, height: 1000, alt: "Two children discovering plants outdoors", caption: "Curiosity beyond the classroom" },
-  { src: "/images/gallery/gallery-06.jpg", width: 1000, height: 750, alt: "Children and teachers gathering for a Smaartshala celebration", caption: "A community that shows up" },
+  { src: "/images/gallery/gallery-05.jpg", video: null, width: 1000, height: 750, alt: "A child concentrating on a colourful craft activity", caption: "Making ideas tangible" },
+  { src: "/images/gallery/gallery-03.jpg", video: null, width: 750, height: 1000, alt: "Smaartshala learners working together at an activity table", caption: "Learning alongside one another" },
+  { src: "/images/gallery/gallery-07.jpg", video: null, width: 1000, height: 1000, alt: "Two children discovering plants outdoors", caption: "Curiosity beyond the classroom" },
+  { src: "/images/gallery/gallery-06.jpg", video: null, width: 1000, height: 750, alt: "Children and teachers gathering for a Smaartshala celebration", caption: "A community that shows up" },
 ];
 
 const faqs = [
-  ["What age group is Bal Vatika for?", "Bal Vatika supports early learners through Play Group, Pre-Nursery, Nursery, and kindergarten stages, with detailed curriculum pathways from age two onward."],
-  ["Which classes and subjects are covered in tuition?", "We support all subjects for Classes I–V; English, Mathematics, and Science for Classes VI–X; and English, Mathematics, Accountancy, Economics, Business Studies, and Psychology for Classes XI–XII."],
-  ["Can parents visit before enrolling?", "Yes. Use the enquiry form to request a campus visit and our team will help you find a suitable time."],
-  ["How does Smaartshala track progress?", "Our Discover, Design, Engage, and Evaluate mechanism combines observation, regular assessment, parent communication, and recognition of achievements."],
+  {
+    question: "Which age groups do Playgroup and Bal Vatika cover?",
+    answer: (
+      <>
+        <dl className="faq-table">
+          {balCurriculum.map((stage) => <div key={stage.id}><dt>{stage.name}</dt><dd>Age {stage.age}</dd></div>)}
+          <div><dt>Class 1</dt><dd>Age 6+</dd></div>
+        </dl>
+        <p>Age is counted as on 31 March of the admission year.</p>
+      </>
+    ),
+  },
+  {
+    question: "Which classes and subjects are covered in tuition?",
+    answer: (
+      <dl className="faq-table">
+        {tuitionSubjects.map(({ classes, subjects }) => <div key={classes}><dt>{classes}</dt><dd>{subjects.join(", ")}</dd></div>)}
+      </dl>
+    ),
+  },
+  {
+    question: "Can parents visit before enrolling?",
+    answer: <p>Yes. Use the enquiry form to request a visit to the centre, and our team will help you find a suitable time.</p>,
+  },
+  {
+    question: "How does Smaartshala track progress?",
+    answer: <p>Our Discover, Design, Engage, and Evaluate mechanism combines observation, regular assessment, parent communication, and recognition of achievements.</p>,
+  },
 ];
 
 export function HomePage() {
@@ -100,28 +111,24 @@ export function HomePage() {
           <div className="home-photo-hero__panel">
             <h1 id="home-title">Schoolwork is only part of growing.</h1>
             <p>At Smaartshala, children learn, make, perform, question, and discover what they can do—inside the classroom and beyond it.</p>
-            <div className="home-photo-hero__actions">
-              <RouteLink className="button button--sun" to="/contact/">Book a visit <ArrowRight aria-hidden="true" size={20} /></RouteLink>
-              <RouteLink className="home-photo-hero__link" to="/about/">Meet Smaartshala <ArrowRight aria-hidden="true" size={18} /></RouteLink>
-            </div>
           </div>
         </figure>
       </section>
 
       <section className="home-belief section-shell" aria-labelledby="home-belief-title">
         <div>
-          <h2 id="home-belief-title">Different ages need different kinds of attention.</h2>
+          <h2 id="home-belief-title">Every stage of learning deserves its own attention.</h2>
         </div>
         <div className="home-belief__copy">
-          <p>That is why Smaartshala brings early learning, school tuition, and weekend enrichment together under one roof—without treating them as the same thing.</p>
-          <p>The common thread is simple: know the learner, build the foundation, and make progress visible to the child and the family.</p>
+          <p>Smaartshala is a holistic development centre that brings early-years education and academic tuition together under one roof. Each programme is planned for its age group, with its own pace, methods, and goals.</p>
+          <p>Across every programme, our commitment remains the same: to understand each learner, build strong foundations, and keep families informed of their child’s progress.</p>
         </div>
       </section>
 
       <section className="home-programmes section-shell" id="programs" aria-labelledby="programmes-title">
         <header className="home-section-head">
-          <h2 id="programmes-title">Three ways to grow here.</h2>
-          <p>Choose the stage that fits now. Each programme has its own pace, purpose, and teaching rhythm.</p>
+          <h2 id="programmes-title">Two programmes, one standard of care.</h2>
+          <p>Each programme has its own pace, purpose, and teaching approach, designed around the age and needs of the learners it serves.</p>
         </header>
 
         <div className="home-programmes__list">
@@ -190,7 +197,7 @@ export function HomePage() {
         <div className="home-community__grid">
           {communityMoments.map((moment) => (
             <figure key={moment.src}>
-              <img src={moment.src} width={moment.width} height={moment.height} alt={moment.alt} loading="lazy" />
+              <MediaFrame src={moment.src} video={moment.video} width={moment.width} height={moment.height} alt={moment.alt} />
               <figcaption>{moment.caption}</figcaption>
             </figure>
           ))}
@@ -203,10 +210,10 @@ export function HomePage() {
           <p>If you still have a question, send it with the enquiry form below and the team will help.</p>
         </header>
         <div className="faq-list">
-          {faqs.map(([question, answer], index) => (
+          {faqs.map(({ question, answer }, index) => (
             <details key={question} open={index === 0}>
               <summary>{question}<ChevronDown aria-hidden="true" /></summary>
-              <p>{answer}</p>
+              <div className="faq-answer">{answer}</div>
             </details>
           ))}
         </div>

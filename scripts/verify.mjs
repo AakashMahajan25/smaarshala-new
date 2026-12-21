@@ -5,7 +5,7 @@ const widths = [320, 375, 414, 768, 1440];
 const results = [];
 
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
 });
@@ -71,7 +71,7 @@ const invalidFields = await page.locator('[aria-invalid="true"]').count();
 
 await page.getByLabel("Parent or guardian name *").fill("Test Parent");
 await page.getByLabel("Phone number *").fill("9876543210");
-await page.getByLabel("Interested in *").selectOption({ label: "Campus visit" });
+await page.getByLabel("Interested in *").selectOption({ label: "Visit the centre" });
 await page.evaluate(() => {
   window.__openedUrl = "";
   window.open = (url) => {

@@ -19,7 +19,6 @@ const ITEM_SELECTOR = [
   "#main .bal-feature-grid > article",
   "#main .value-list > article",
   "#main .daily-list > article",
-  "#main .curriculum-age",
   "#main .offering-stack > article",
   "#main .tutorial-principles > article",
   "#main .benefit-strip li",

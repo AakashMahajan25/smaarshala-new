@@ -49,12 +49,12 @@ export function EnquiryForm({ defaultProgram = "" }) {
           <label htmlFor="enquiry-program">Interested in <span aria-hidden="true">*</span></label>
           <select id="enquiry-program" name="program" value={form.program} onChange={updateField} onBlur={() => setTouched((value) => ({ ...value, program: true }))} aria-required="true" aria-invalid={Boolean(touched.program && errors.program)} aria-describedby="enquiry-program-help">
             <option value="">Choose a program</option>
-            <option>Bal Vatika</option>
+            <option>Playgroup &amp; Bal Vatika</option>
             <option>Tuition · Classes I–V</option>
             <option>Tuition · Classes VI–X</option>
             <option>Tuition · Classes XI–XII</option>
             <option>Weekend classes</option>
-            <option>Campus visit</option>
+            <option>Visit the centre</option>
           </select>
           <p className="field__help" id="enquiry-program-help">{touched.program && errors.program ? errors.program : "We’ll direct your enquiry to the right person."}</p>
         </div>

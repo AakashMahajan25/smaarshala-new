@@ -10,7 +10,7 @@ const screenshotRoutes = new Set(routes);
 const results = [];
 
 const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
+  executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
 });
@@ -157,9 +157,10 @@ await page.locator(".desktop-nav summary", { hasText: "Programs" }).click();
 const desktopProgramsOpen = await page.locator(".nav-group").first().getAttribute("open") !== null;
 await Promise.all([
   page.waitForURL(`${baseUrl}/bal-vatika/`),
-  page.getByRole("link", { name: "Bal Vatika", exact: true }).first().click(),
+  page.getByRole("link", { name: "Playgroup & Bal Vatika", exact: true }).first().click(),
 ]);
-const desktopProgramsRoute = await page.locator("h1").innerText();
+const normaliseText = (text) => text.replace(/\s+/g, " ").trim();
+const desktopProgramsRoute = normaliseText(await page.locator("h1").innerText());
 
 await page.goto(`${baseUrl}/contact/`, { waitUntil: "domcontentloaded" });
 await page.locator("#enquiry").scrollIntoViewIfNeeded();
@@ -168,7 +169,7 @@ const invalidFields = await page.locator('[aria-invalid="true"]').count();
 
 await page.getByLabel("Parent or guardian name *").fill("Test Parent");
 await page.getByLabel("Phone number *").fill("9876543210");
-await page.getByLabel("Interested in *").selectOption({ label: "Campus visit" });
+await page.getByLabel("Interested in *").selectOption({ label: "Visit the centre" });
 await page.evaluate(() => {
   window.__openedUrl = "";
   window.open = (url) => {
@@ -183,12 +184,14 @@ const formResult = await page.evaluate(() => ({
 }));
 
 await page.goto(`${baseUrl}/bal-vatika/`, { waitUntil: "domcontentloaded" });
-const firstCurriculum = page.locator(".curriculum-pillars details").first();
-await firstCurriculum.locator("summary").click();
-const curriculumToggled = !(await firstCurriculum.getAttribute("open"));
+await page.getByRole("tab", { name: /Bal Vatika 2/ }).click();
+await page.keyboard.press("ArrowRight");
+const curriculumToggled = await page.getByRole("tab", { name: /Bal Vatika 3/ }).getAttribute("aria-selected") === "true"
+  && await page.getByRole("tabpanel", { name: /Bal Vatika 3/ }).isVisible()
+  && !(await page.getByRole("tabpanel", { name: /Playgroup/, includeHidden: true }).isVisible());
 
 await page.goto(`${baseUrl}/home/`, { waitUntil: "domcontentloaded" });
-const legacyBalVatika = await page.locator("h1").innerText();
+const legacyBalVatika = normaliseText(await page.locator("h1").innerText());
 await page.goto(`${baseUrl}/contact-2/`, { waitUntil: "domcontentloaded" });
 const legacyContact = await page.locator("h1").innerText();
 
@@ -243,11 +246,11 @@ if (
   failures.length ||
   invalidFields < 3 ||
   !desktopProgramsOpen ||
-  desktopProgramsRoute !== "Bal Vatika" ||
+  desktopProgramsRoute !== "Playgroup & Bal Vatika" ||
   !formResult.openedUrl?.startsWith("https://wa.me/918810289734") ||
   !formResult.successText ||
   !curriculumToggled ||
-  legacyBalVatika !== "Bal Vatika" ||
+  legacyBalVatika !== "Playgroup & Bal Vatika" ||
   legacyContact !== "Have a question? Let’s talk." ||
   magazine.status !== 200 ||
   !magazine.contentType?.includes("application/pdf") ||

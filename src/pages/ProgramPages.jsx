@@ -1,18 +1,100 @@
+import { useId, useRef, useState } from "react";
 import { ArrowRight, BookOpenCheck, Brain, Check, ChevronDown, HeartHandshake, ShieldCheck } from "lucide-react";
+import { MediaFrame } from "../components/MediaFrame";
 import { CtaBand, EnquirySection, PageIntro } from "../components/PageBlocks";
 import { RouteLink } from "../components/RouteLink";
-import { balCurriculum, balDailyActivities, balFeatures, balValues, tuitionBenefits, tuitionOfferings, weekendClasses } from "../data/siteContent";
+import { balCurriculum, balDailyActivities, balFaqs, balFeatures, balValues, tuitionBenefits, tuitionOfferings, weekendClasses } from "../data/siteContent";
+
+// Each photo here can become an event reel: save the MP4 to public/videos/reels/ and set `video`.
+const balPhotoBand = [
+  { src: "/images/bal-vatika/play.jpg", video: null, width: 900, height: 1174, alt: "A young child learning through guided play" },
+  { src: "/images/bal-vatika/clay.jpg", video: null, width: 900, height: 1362, alt: "A Bal Vatika learner exploring clay and sensory play" },
+];
+
+function CurriculumPathway() {
+  const [active, setActive] = useState(balCurriculum[0].id);
+  const tabRefs = useRef({});
+  const baseId = useId();
+
+  const focusStage = (index) => {
+    const stage = balCurriculum[(index + balCurriculum.length) % balCurriculum.length];
+    setActive(stage.id);
+    tabRefs.current[stage.id]?.focus();
+  };
+
+  const handleKeyDown = (event, index) => {
+    const moves = { ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: balCurriculum.length - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    focusStage(moves[event.key]);
+  };
+
+  return (
+    <>
+      <ol className="stage-path" role="tablist" aria-label="Early-years stages">
+        {balCurriculum.map((stage, index) => (
+          <li key={stage.id} role="presentation">
+            <button
+              ref={(element) => { tabRefs.current[stage.id] = element; }}
+              type="button"
+              role="tab"
+              id={`${baseId}-${stage.id}-tab`}
+              aria-controls={`${baseId}-${stage.id}-panel`}
+              aria-selected={active === stage.id}
+              tabIndex={active === stage.id ? 0 : -1}
+              onClick={() => setActive(stage.id)}
+              onKeyDown={(event) => handleKeyDown(event, index)}
+            >
+              <span className="stage-path__age">Age {stage.age}</span>
+              <span className="stage-path__name">{stage.name}</span>
+            </button>
+          </li>
+        ))}
+        <li className="stage-path__next" role="presentation">
+          <span className="stage-path__age">Age 6+</span>
+          <span className="stage-path__name">Class 1</span>
+        </li>
+      </ol>
+
+      {balCurriculum.map((stage) => (
+        <article
+          className="curriculum-stage"
+          key={stage.id}
+          id={`${baseId}-${stage.id}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-${stage.id}-tab`}
+          hidden={active !== stage.id}
+          tabIndex={0}
+        >
+          <header>
+            <p className="curriculum-stage__age">Age {stage.age}</p>
+            <h3>{stage.name}</h3>
+            <p>{stage.focus}</p>
+          </header>
+          <div className="curriculum-stage__pillars">
+            {stage.pillars.map((pillar) => (
+              <section key={pillar.title} aria-label={pillar.title}>
+                <h4>{pillar.title}</h4>
+                <ul>{pillar.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+            ))}
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
 
 export function BalVatikaPage() {
   return (
     <main id="main">
       <section className="program-hero program-hero--bal section-shell">
         <div className="program-hero__copy">
-          <h1>Bal Vatika</h1>
+          <h1>Playgroup &amp; Bal&nbsp;Vatika</h1>
           <p>A safe and joyful place for lovely children, where curiosity is welcomed and little minds blossom.</p>
           <div><a className="button" href="#curriculum">Explore the curriculum <ArrowRight aria-hidden="true" size={19} /></a><a className="text-link" href="#enquiry">Ask about enrolment</a></div>
         </div>
-        <figure><img src="/images/bal-vatika/hero.jpg" width="1046" height="723" alt="Young Smaartshala learners enjoying an activity together" fetchPriority="high" /></figure>
+        <figure><img src="/images/bal-vatika/activity-2.jpg" width="1402" height="855" alt="Bal Vatika learners showing the paper crafts they made with their teacher" fetchPriority="high" /></figure>
       </section>
 
       <section className="principal-letter section-shell">
@@ -26,16 +108,16 @@ export function BalVatikaPage() {
       </section>
 
       <section className="bal-feature-section section-shell">
-        <header className="section-heading"><h2>Features of Smaartshala Pre-School.</h2></header>
+        <header className="section-heading"><h2>Features of Smaartshala Playgroup and Bal Vatika.</h2></header>
         <div className="bal-feature-grid">
           {balFeatures.map((feature, index) => <article key={feature.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.body}</p></article>)}
         </div>
       </section>
 
       <section className="bal-photo-band">
-        <figure><img src="/images/bal-vatika/play.jpg" width="900" height="1174" alt="A young child learning through guided play" loading="lazy" /></figure>
+        <figure><MediaFrame {...balPhotoBand[0]} /></figure>
         <div><h2>The best early-learning experience is attentive, active, and kind.</h2><ul><li><Check aria-hidden="true" /> Holistic approach</li><li><Check aria-hidden="true" /> Passionate teachers</li><li><Check aria-hidden="true" /> Thoughtful supervision</li></ul></div>
-        <figure><img src="/images/bal-vatika/clay.jpg" width="900" height="1362" alt="A Bal Vatika learner exploring clay and sensory play" loading="lazy" /></figure>
+        <figure><MediaFrame {...balPhotoBand[1]} /></figure>
       </section>
 
       <section className="values-section section-shell">
@@ -53,24 +135,30 @@ export function BalVatikaPage() {
       </section>
 
       <section className="curriculum-section section-shell" id="curriculum">
-        <header className="section-heading"><h2>An age-aware curriculum, with room to move.</h2></header>
-        {balCurriculum.map((group) => (
-          <article className="curriculum-age" key={group.age}>
-            <header><h3>{group.age}</h3><p>{group.intro}</p></header>
-            <div className="curriculum-pillars">
-              {group.pillars.map((pillar, index) => (
-                <details key={pillar.title} open={index === 0}>
-                  <summary><span>{pillar.title}</span><ChevronDown aria-hidden="true" /></summary>
-                  <div><p>{pillar.body}</p><ul>{pillar.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                </details>
-              ))}
-            </div>
-          </article>
-        ))}
+        <header className="section-heading">
+          <h2>Four early years, one stage at a time.</h2>
+          <p className="section-heading__intro">Children can join Playgroup at 2+ and move through Bal Vatika 1, 2, and 3 before starting Class 1. Choose a stage to see what children learn there.</p>
+        </header>
+        <CurriculumPathway />
+      </section>
+
+      <section className="home-faq bal-faq section-shell" aria-labelledby="bal-faq-title">
+        <header className="home-section-head">
+          <h2 id="bal-faq-title">Questions parents often ask.</h2>
+          <p>Ages, admissions, and what the early years look like day to day.</p>
+        </header>
+        <div className="faq-list">
+          {balFaqs.map(([question, answer], index) => (
+            <details key={question} open={index === 0}>
+              <summary>{question}<ChevronDown aria-hidden="true" /></summary>
+              <div className="faq-answer"><p>{answer}</p></div>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section className="bal-parent-quote section-shell"><HeartHandshake aria-hidden="true" /><blockquote>“Choosing Smaartshala was the best decision for our child. The caring educators, enriching programs, and safe environment create a foundation for lifelong learning.”</blockquote><p>— Nayra ki Mummy</p><RouteLink to="/testimonials-parents/">Read more parent stories <ArrowRight aria-hidden="true" size={18} /></RouteLink></section>
-      <EnquirySection program="Bal Vatika" heading="Come experience Bal Vatika together." />
+      <EnquirySection program="Playgroup & Bal Vatika" heading="Come and see Playgroup and Bal Vatika for yourself." />
     </main>
   );
 }
@@ -105,7 +193,7 @@ export function TuitionsPage() {
       </section>
 
       <section className="tutorial-principles section-shell">
-        <article><BookOpenCheck aria-hidden="true" /><h2>Understand, don’t memorise.</h2><p>Smaart Classes use videos and animations to make difficult concepts clearer and more memorable.</p></article>
+        <article><BookOpenCheck aria-hidden="true" /><h2>Understand, don’t memorise.</h2><p>SMAART Classes use videos and animations to make difficult concepts clearer and more memorable.</p></article>
         <article><Brain aria-hidden="true" /><h2>Build independent learners.</h2><p>Small tutorial batches, doubt sessions, and consistent guidance help students take ownership of progress.</p></article>
         <article><ShieldCheck aria-hidden="true" /><h2>Keep families informed.</h2><p>Regular interaction with parents creates a shared view of strengths, challenges, and next steps.</p></article>
       </section>
